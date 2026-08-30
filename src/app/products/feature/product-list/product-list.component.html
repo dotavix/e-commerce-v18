@@ -1,0 +1,26 @@
+<div class="mx-auto max-w-screen-xl">
+  @switch (productState.state.status()) {
+    @case ("loading") {
+      <p class="">Loading ...</p>
+    }
+    @case ("error") {
+      <p class="">Error</p>
+    }
+    @default {
+      <div class="flex justify-end">
+        <button
+          type="button"
+          (click)="changePage()"
+          class="text-white hover:bg-blue-800 bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none mb-4 dark:bg-green-600"
+        >
+          Pasar página
+        </button>
+      </div>
+      <div class="grid grid-cols-4 gap-6">
+        @for (product of productState.state().products; track product) {
+          <app-product-card [product]="product" class="block" />
+        }
+      </div>
+    }
+  }
+</div>

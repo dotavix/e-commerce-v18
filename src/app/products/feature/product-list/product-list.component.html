@@ -18,7 +18,7 @@
       </div>
       <div class="grid grid-cols-4 gap-6">
         @for (product of productState.state().products; track product) {
-          <app-product-card [product]="product" class="block" />
+          <app-product-card [product]="product" class="block" (addToCart)="addToCart(product)"/>
         }
       </div>
     }

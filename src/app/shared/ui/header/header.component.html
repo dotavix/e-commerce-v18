@@ -1,13 +1,8 @@
-<nav
-  class="border-gray-200 bg-gray-900 mb-6"
->
+<nav class="border-gray-200 bg-gray-900 mb-6">
   <div
     class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4"
   >
-    <a
-      routerLink="/"
-      class="flex items-center space-x-3 rtl:space-x-reverse"
-    >
+    <a routerLink="/" class="flex items-center space-x-3 rtl:space-x-reverse">
       <img
         src="https://flowbite.com/docs/images/logo.svg"
         class="h-7"
@@ -49,7 +44,9 @@
       >
         <li>
           <a
-            routerLink="/products"
+            routerLink="/"
+            routerLinkActive="dark:text-green-500"
+            [routerLinkActiveOptions]="{ exact: true }"
             class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
             aria-current="page"
             >Productos</a
@@ -58,11 +55,34 @@
         <li>
           <a
             routerLink="/cart"
+            routerLinkActive="dark:text-green-500"
+            [routerLinkActiveOptions]="{ exact: true }"
             class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
             >Carrito</a
           >
         </li>
       </ul>
+    </div>
+    <div class="">
+      <button class="relative">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path
+            d="M6 2a1 1 0 0 1 .993 .883l.007 .117v1.068l13.071 .935a1 1 0 0 1 .929 1.024l-.01 .114l-1 7a1 1 0 0 1 -.877 .853l-.113 .006h-12v2h10a3 3 0 1 1 -2.995 3.176l-.005 -.176l.005 -.176c.017 -.288 .074 -.564 .166 -.824h-5.342a3 3 0 1 1 -5.824 1.176l-.005 -.176l.005 -.176a3.002 3.002 0 0 1 1.995 -2.654v-12.17h-1a1 1 0 0 1 -.993 -.883l-.007 -.117a1 1 0 0 1 .883 -.993l.117 -.007h2zm0 16a1 1 0 1 0 0 2a1 1 0 0 0 0 -2zm11 0a1 1 0 1 0 0 2a1 1 0 0 0 0 -2z"
+          />
+        </svg>
+        @if (cartStateService.count() > 0) {
+          <span
+            class="absolute bg-green-600 size-6 rounded-full flex items-center justify-center -right-2"
+            >{{ cartStateService.count() }}</span
+          >
+        }
+      </button>
     </div>
   </div>
 </nav>

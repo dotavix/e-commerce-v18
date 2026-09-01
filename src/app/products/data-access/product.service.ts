@@ -19,4 +19,8 @@ export class ProductService extends BaseHTPPService{
     });
   }
 
+    getProductById(id: string) : Observable<Product> {
+    return this.http.get<any>(`${this.apiUrl}/products/${id}`);
+  }
+
 }

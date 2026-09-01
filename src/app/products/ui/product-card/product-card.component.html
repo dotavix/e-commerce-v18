@@ -1,13 +1,40 @@
-<div class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs">
+<a [routerLink]="['/product', product().id]">
+  <div
+    class="bg-neutral-primary-soft block max-w-sm p-6 border border-default rounded-base shadow-xs"
+  >
     <picture href="#">
-        <img class="rounded-t-lg h-60 w-full object-contain object-center bg-white" [src]="product().image" alt="" />
+      <img
+        class="rounded-t-lg h-60 w-full object-contain object-center bg-white"
+        [src]="product().image"
+        alt=""
+      />
     </picture>
     <a href="#">
-        <h5 class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading line-clamp-1">{{ product().title }}</h5>
+      <h5
+        class="mt-6 mb-2 text-2xl font-semibold tracking-tight text-heading line-clamp-1"
+      >
+        {{ product().title }}
+      </h5>
     </a>
     <p class="mb-6 text-body line-clamp-3">{{ product().description }}</p>
-    <a href="#" class="inline-flex items-center text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
-        Read more
-        <svg class="w-4 h-4 ms-1.5 rtl:rotate-180 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
-    </a>
-</div>
+    <div class="flex justify-end">
+      <button
+        class="inline-flex items-center gap-2 text-body bg-green-600 box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-md text-sm px-4 py-2.5 focus:outline-none"
+        (click)="add($event)"
+      >
+        Agregar
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+        >
+          <path
+            d="M6 2a1 1 0 0 1 .993 .883l.007 .117v1.068l13.071 .935a1 1 0 0 1 .929 1.024l-.01 .114l-1 7a1 1 0 0 1 -.877 .853l-.113 .006h-12v2h10a3 3 0 1 1 -2.995 3.176l-.005 -.176l.005 -.176c.017 -.288 .074 -.564 .166 -.824h-5.342a3 3 0 1 1 -5.824 1.176l-.005 -.176l.005 -.176a3.002 3.002 0 0 1 1.995 -2.654v-12.17h-1a1 1 0 0 1 -.993 -.883l-.007 -.117a1 1 0 0 1 .883 -.993l.117 -.007h2zm0 16a1 1 0 1 0 0 2a1 1 0 0 0 0 -2zm11 0a1 1 0 1 0 0 2a1 1 0 0 0 0 -2z"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</a>
